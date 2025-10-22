@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registro de Paciente</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: ghostwhite;
+        margin: 0;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      
+      form {
+        max-width: 720px;
+        margin: 24px auto;
+        background: white;
+        padding: 24px;
+        border: 1px solid lightgray;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      
+      h1 {
+        font-size: 1.5rem;
+        margin: 0 0 20px;
+        color: darkslategray;
+        border-bottom: 2px solid dodgerblue;
+        padding-bottom: 8px;
+      }
+      
+      .g {
+        margin-bottom: 16px;
+      }
+      
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: darkslategray;
+        font-size: 0.95rem;
+      }
+      
+      input,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid silver;
+        border-radius: 5px;
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: border-color 0.3s;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: dodgerblue;
+        outline: none;
+      }
+      
+      .acciones {
+        margin-top: 24px;
+        display: flex;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+      
+      button {
+        padding: 10px 15px;
+        border: 1px solid royalblue;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s, opacity 0.3s;
+        min-width: 100px;
+        font-size: 1rem;
+      }
+      
+      button[type="submit"] {
+        background: dodgerblue;
+        color: white;
+        border-color: royalblue;
+      }
+
+      button[type="reset"] {
+        background: aliceblue;
+        color: royalblue;
+        border-color: lightskyblue;
+      }
+
+      button:hover {
+        opacity: 0.9;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 0;
+          background: lightblue; 
+        }
+        form {
+          margin: 0;
+          border-radius: 0;
+          padding: 15px;
+          border-left: none;
+          border-right: none;
+          box-shadow: none;
+          background: seashell; 
+        }
+        label {
+          color: darkred; 
+        }
+        h1 {
+            color: darkblue; 
+            border-bottom-color: darkblue;
+        }
+        input, select {
+            border-color: brown;
+        }
+        .acciones {
+          flex-direction: column;
+          gap: 10px;
+        }
+        button {
+          width: 100%;
+          min-width: auto;
+        }
+        button[type="submit"] {
+            background: forestgreen;
+            border-color: darkgreen;
+            color: white;
+        }
+        button[type="reset"] {
+            background: lightcoral;
+            color: black;
+            border-color: red;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <form action="#" method="post" autocomplete="on">
+      <h1>Registro de Paciente </h1>
+
+      <div class="g">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" required placeholder="Primer Nombre" />
+      </div>
+
+      <div class="g">
+        <label for="apellido">Apellido </label>
+        <input id="apellido" name="apellido" type="text" required placeholder="Apellido(s)" />
+      </div>
+
+      <div class="g">
+        <label for="ocupacion">Ocupación</label>
+        <input id="ocupacion" name="ocupacion" type="text" placeholder="Ej.: Ingeniero, Estudiante" />
+      </div>
+
+      <div class="g">
+        <label for="nacimiento">Fecha de nacimiento</label>
+        <input id="nacimiento" name="nacimiento" type="date" required />
+      </div>
+
+      <div class="g">
+        <label for="sangre">Tipo de sangre</label>
+        <select id="sangre" name="sangre" required>
+          <option value="">Seleccione…</option>
+          <option value="O_negativo">O-</option>
+          <option value="O_positivo">O+</option>
+          <option value="A_negativo">A-</option>
+          <option value="A_positivo">A+</option>
+          <option value="B_negativo">B-</option>
+          <option value="B_positivo">B+</option>
+          <option value="AB_negativo">AB-</option>
+          <option value="AB_positivo">AB+</option>
+        </select>
+      </div>
+
+      <div class="g">
+        <label for="peso">Peso (kg)</label>
+        <input
+          id="peso"
+          name="peso"
+          type="number"
+          min="0"
+          max="300"
+          step="0.1"
+          placeholder="Ej.: 68.5"
+        />
+      </div>
+
+      <div class="acciones">
+        <button type="submit">Guardar</button>
+        <button type="reset">Limpiar</button>
+      </div>
+    </form>
+  </body>
+</html>
